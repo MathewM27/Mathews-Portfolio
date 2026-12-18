@@ -16,6 +16,7 @@ import {
   getProject,
   projects,
   isIndexable,
+  showcaseShots,
   projectHome,
   statusLabel,
   tierMeta,
@@ -25,6 +26,7 @@ import {
   type ProjectStatus,
 } from "../../data/projects"
 import { SITE_NAME, SITE_URL } from "@/lib/site"
+import { DeviceComposite, PhoneFrame } from "../../components/DeviceFrames"
 
 export const dynamicParams = false
 
@@ -130,14 +132,13 @@ function ArchitectureFlow({ architecture }: { architecture: string }) {
 function MobileShot({ shot }: { shot: GalleryShot }) {
   return (
     <figure className="group">
-      <Image
-        src={shot.src}
-        alt={shot.caption}
-        width={shot.w}
-        height={shot.h}
-        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
-        className="h-auto w-full transition-transform duration-300 [filter:drop-shadow(0_12px_22px_rgba(0,0,0,0.55))] group-hover:-translate-y-1.5"
-      />
+      <div className="transition-transform duration-300 group-hover:-translate-y-1.5">
+        <PhoneFrame
+          shot={shot}
+          alt={shot.caption}
+          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 180px"
+        />
+      </div>
       <figcaption className="mt-3 text-center font-mono text-[11px] text-gray-500">
         {shot.caption}
       </figcaption>
@@ -232,6 +233,8 @@ export default async function ProjectPage({
   if (!project) notFound()
 
   const cover = project.images[0]
+  // Laptop + phone mockup, unless the project leads with an architecture diagram (Alebus)
+  const shots = project.architectureImage ? null : showcaseShots(project)
   const home = projectHome(project)
   const primary = project.live
     ? { href: project.live, label: "Visit live site", Icon: ExternalLink }
@@ -273,7 +276,9 @@ export default async function ProjectPage({
         {/* Hero: title + content left, visual right — single unified grid so both columns start at the same top */}
         <div
           className={`grid gap-8 lg:gap-12 ${
-            cover || project.architectureImage || project.architecture ? "lg:grid-cols-2" : "max-w-3xl"
+            shots || cover || project.architectureImage || project.architecture
+              ? "lg:grid-cols-2"
+              : "max-w-3xl"
           }`}
         >
           <div className="flex flex-col">
@@ -346,8 +351,12 @@ export default async function ProjectPage({
             )}
           </div>
 
-          {/* Visual: cover screenshot → architecture diagram image → text nodes → nothing */}
-          {cover ? (
+          {/* Visual: device mockup → cover screenshot → architecture diagram → text nodes → nothing */}
+          {shots ? (
+            <div className="flex items-center justify-center self-start rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black px-5 py-8 sm:px-8 sm:py-12">
+              <DeviceComposite desktop={shots.desktop} mobile={shots.mobile} name={project.name} />
+            </div>
+          ) : cover ? (
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-800 bg-gray-900">
               <Image
                 src={cover}

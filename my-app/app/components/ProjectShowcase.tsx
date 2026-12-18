@@ -5,12 +5,14 @@ import { motion } from "framer-motion"
 import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, FolderOpen, Hammer, MapPin } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
+import { DeviceComposite } from "./DeviceFrames"
 import {
   clientProjects,
   currentlyBuilding,
   fullstackGroups,
   personalProjects,
   projectsByTier,
+  showcaseShots,
   statusLabel,
   tierMeta,
   type GalleryShot,
@@ -100,46 +102,9 @@ function ArchitectureNodes({
   )
 }
 
-/** Layered laptop + phone preview built from the project's screenshots. */
-function DeviceComposite({
-  desktop,
-  mobile,
-  name,
-}: {
-  desktop: GalleryShot
-  mobile: GalleryShot
-  name: string
-}) {
-  return (
-    <div className="relative flex items-center justify-center rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black p-4 sm:p-8">
-      <div className="relative w-full max-w-[440px] transition-transform duration-500 group-hover:scale-[1.02]">
-        <Image
-          src={desktop.src}
-          alt={`${name} operator dashboard`}
-          width={desktop.w}
-          height={desktop.h}
-          sizes="(max-width: 1024px) 70vw, 380px"
-          className="h-auto w-[88%] [filter:drop-shadow(0_22px_30px_rgba(0,0,0,0.65))]"
-        />
-        <Image
-          src={mobile.src}
-          alt={`${name} commuter app`}
-          width={mobile.w}
-          height={mobile.h}
-          sizes="(max-width: 1024px) 24vw, 130px"
-          className="absolute bottom-0 right-0 h-auto w-[30%] [filter:drop-shadow(0_16px_22px_rgba(0,0,0,0.8))]"
-        />
-      </div>
-    </div>
-  )
-}
-
 function FlagshipCard({ project }: { project: Project }) {
-  const desktopShot = project.gallery?.find((g) => g.kind === "desktop")?.shots[0]
-  const mobileGroup = project.gallery?.find((g) => g.kind === "mobile")
-  const mobileShot =
-    mobileGroup?.shots.find((s) => s.src.includes("journey-tracking")) ?? mobileGroup?.shots[0]
-  const hasComposite = Boolean(desktopShot && mobileShot)
+  const shots = showcaseShots(project)
+  const hasComposite = Boolean(shots)
 
   return (
     <Link href={`/projects/${project.slug}`} className="group block">
@@ -199,7 +164,11 @@ function FlagshipCard({ project }: { project: Project }) {
 
           {/* Visual: device preview, else architecture diagram */}
           {hasComposite ? (
-            <DeviceComposite desktop={desktopShot!} mobile={mobileShot!} name={project.name} />
+            <div className="flex items-center justify-center rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black p-4 sm:p-8">
+              <div className="w-full max-w-[440px] transition-transform duration-500 group-hover:scale-[1.02]">
+                <DeviceComposite desktop={shots!.desktop} mobile={shots!.mobile} name={project.name} />
+              </div>
+            </div>
           ) : (
             project.architecture && (
               <div className="flex flex-col justify-center rounded-xl border border-gray-800 bg-black p-5 sm:p-6">
@@ -475,6 +444,16 @@ function ClientVisual({ project, wide }: { project: Project; wide?: boolean }) {
   const frame = `relative overflow-hidden bg-gray-900 ${
     wide ? "aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px]" : "aspect-[16/9]"
   }`
+  const shots = showcaseShots(project)
+  if (shots) {
+    return (
+      <div className={`${frame} flex items-center justify-center bg-gradient-to-br from-gray-900 via-gray-950 to-black`}>
+        <div className="w-[78%] max-w-[460px] transition-transform duration-500 group-hover:scale-[1.03]">
+          <DeviceComposite desktop={shots.desktop} mobile={shots.mobile} name={project.name} />
+        </div>
+      </div>
+    )
+  }
   if (image) {
     return (
       <div className={frame}>

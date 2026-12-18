@@ -65,6 +65,8 @@ export interface Project {
   images: string[]
   /** Grouped product screenshots rendered on the case-study page */
   gallery?: ProjectGallery[]
+  /** Which mobile shot to pair with the laptop in the device mockup (defaults to the first) */
+  showcaseMobile?: string
 }
 
 const GITHUB = "https://github.com/MathewM27"
@@ -113,6 +115,7 @@ export const projects: Project[] = [
       "Full observability stack (Prometheus + Grafana)",
     ],
     architectureImage: "/alebus_system_architecture.svg",
+    showcaseMobile: "/alebus/journey-tracking.png",
     status: "in-development",
     github: "https://github.com/MathewM27/alebus-public",
     images: [],
@@ -777,7 +780,29 @@ export const projects: Project[] = [
       "CI/CD to a Docker VPS",
     ],
     status: "live",
-    images: [],
+    images: ["/aqms/01-dashboard.png"],
+    // Screenshots use seeded demo data — no real client or customer information
+    gallery: [
+      {
+        label: "Owner dashboard & AI quoting",
+        kind: "desktop",
+        shots: [
+          { src: "/aqms/01-dashboard.png", caption: "Weekly KPIs, cash and admin to-dos", w: 2880, h: 1800, framed: false },
+          { src: "/aqms/02-ai-estimate.png", caption: "AI drafts a quote from plain text", w: 2880, h: 1800, framed: false },
+          { src: "/aqms/03-quote-pdf.png", caption: "Branded estimate PDF sent to customers", w: 2880, h: 1800, framed: false },
+          { src: "/aqms/04-appointments-calendar.png", caption: "Workshop bookings calendar with blocked days", w: 2880, h: 1800, framed: false },
+        ],
+      },
+      {
+        label: "Mobile PWA",
+        kind: "mobile",
+        shots: [
+          { src: "/aqms/m-01-dashboard.png", caption: "Owner dashboard on the phone", w: 1170, h: 2532, framed: false },
+          { src: "/aqms/m-02-ai-estimate.png", caption: "Quote a job by chat on mobile", w: 1170, h: 2532, framed: false },
+          { src: "/aqms/m-03-appointments.png", caption: "Upcoming bookings with reminder actions", w: 1170, h: 2532, framed: false },
+        ],
+      },
+    ],
   },
   {
     slug: "gelato-platform",
@@ -1067,6 +1092,14 @@ export function clientProjects(): Project[] {
 /** Personal / study projects listed on /projects (everything full-stack that isn't client work). */
 export function personalProjects(): Project[] {
   return projects.filter((p) => p.tier === "fullstack" && p.fullstackGroup !== "client")
+}
+
+/** Laptop + phone pair for the device mockup, when the project has both kinds of shot. */
+export function showcaseShots(p: Project): { desktop: GalleryShot; mobile: GalleryShot } | null {
+  const desktop = p.gallery?.find((g) => g.kind === "desktop")?.shots[0]
+  const mobileShots = p.gallery?.find((g) => g.kind === "mobile")?.shots ?? []
+  const mobile = mobileShots.find((s) => s.src === p.showcaseMobile) ?? mobileShots[0]
+  return desktop && mobile ? { desktop, mobile } : null
 }
 
 /** Where a project's "back" link should point. */
