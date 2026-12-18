@@ -2,11 +2,12 @@
 // Imported by the home section (ProjectShowcase) and the detail pages.
 
 export type Tier = "flagship" | "distributed" | "fullstack"
-export type ProjectStatus = "completed" | "in-development" | "planned"
+/** live = in production / in use; completed = finished build or study with no public deployment */
+export type ProjectStatus = "live" | "completed" | "in-development" | "planned"
 /** Sub-categories within the Distributed Systems tier */
 export type DistributedGroup = "go" | "backend" | "cloud"
 /** Sub-categories within the Full-stack & Product tier */
-export type FullstackGroup = "client" | "ai" | "fullstack"
+export type FullstackGroup = "client" | "ai" | "ml" | "fullstack"
 
 export interface ProjectStat {
   value: string
@@ -38,6 +39,12 @@ export interface Project {
   fullstackGroup?: FullstackGroup
   name: string
   tagline: string
+  /** Client industry, shown on client work cards, e.g. "Real estate" */
+  industry?: string
+  /** Where the client / project is based, e.g. "Dubai, UAE" */
+  location?: string
+  /** Human-readable timeframe, e.g. "Sep 2026 – Present" */
+  period?: string
   /** Short label chips, e.g. ["Backend", "IoT", "Go"] */
   badges?: string[]
   /** One-liner used on the showcase cards */
@@ -69,6 +76,8 @@ export const projects: Project[] = [
     tier: "flagship",
     name: "Alebus",
     tagline: "Real-time public transport intelligence platform",
+    location: "Port Louis, Mauritius",
+    period: "Apr 2025 – May 2026",
     badges: ["Full-Stack", "Go", "IoT"],
     summary:
       "Full-stack real-time public transport platform — Go event-driven backend, React Native commuter app, and Next.js operator dashboard, with GPS telemetry fanned out to users in under a second.",
@@ -669,18 +678,165 @@ export const projects: Project[] = [
   // ── Tier 3 — Full-stack & Product Work ────────────────────────────────────
   // Freelance & Contract Work
   {
+    slug: "c-rentals",
+    tier: "fullstack",
+    fullstackGroup: "client",
+    name: "C-Rentals",
+    tagline: "Rent and water billing platform with M-Pesa payments",
+    industry: "Real estate",
+    location: "Kenya",
+    period: "Oct 2026 – Present",
+    badges: ["Full-Stack", "Go", "Payments", "AI"],
+    summary:
+      "Rent and water billing for a residential building — landlord, tenant and caretaker apps, M-Pesa payments and AI water-meter reading.",
+    description: [
+      "A rent and water billing platform for a residential building in Kenya, with separate apps for the landlord, tenants and caretaker. Live since 30 November 2026, with real M-Pesa payments processed end to end.",
+      "M-Pesa (Daraja) STK Push and paybill payments are matched to the right tenant automatically, and a status-query job with back-off recovers failed callbacks so no payment is lost. The ledger uses integer-cent money, payment allocation, credits, late fees and void-and-reissue invoicing, tested with domain and concurrency tests on real Postgres.",
+      "Claude vision reads water-meter photos: readings are approved automatically when the AI and the caretaker agree, and the rest go to human review.",
+    ],
+    stack: ["Go", "PostgreSQL", "Next.js PWA", "M-Pesa (Daraja)", "Claude vision", "Docker", "Caddy"],
+    stats: [
+      { value: "9", label: "Go modules" },
+      { value: "77", label: "REST endpoints" },
+      { value: "34", label: "Database migrations" },
+      { value: "3", label: "Apps: landlord, tenant, caretaker" },
+    ],
+    demonstrates: [
+      "M-Pesa STK Push and paybill reconciliation",
+      "Integer-cent ledger with allocation and credits",
+      "AI meter reading with human review",
+      "Transactional outbox and job queue",
+      "Nightly off-site backups with restore checks",
+    ],
+    status: "live",
+    images: [],
+  },
+  {
+    slug: "matloob",
+    tier: "fullstack",
+    fullstackGroup: "client",
+    name: "Matloob",
+    tagline: "Telegram property lead bot for Dubai brokers",
+    industry: "Real estate",
+    location: "Dubai, UAE",
+    period: "Sep 2026 – Present",
+    badges: ["Python", "Bots", "Payments"],
+    summary:
+      "Telegram bot that watches 60 public property groups in Dubai and alerts paying brokers to rental and buying requests.",
+    description: [
+      "A Telegram bot for Dubai real-estate brokers. It watches 60 public property groups and alerts paying subscribers to rental and buying requests, with filters, a Telegram Mini App and support for 4 languages. Live since October 2026.",
+      "Built as a 4-service async Python system on Postgres 16 with a SKIP LOCKED job queue. A rule-based filter reaches 95% recall on 200 labelled messages, with an optional Claude Haiku review step behind daily spend caps.",
+      "Stripe subscriptions use signed webhooks and event de-duplication; Mini App login is HMAC-verified and rate limited. CI auto-deploys to a Docker Compose VPS, with a watchdog that alerts admins and nightly backups with restore tests.",
+    ],
+    stack: ["Python", "asyncio", "PostgreSQL", "Telethon", "Telegram Bot API", "Stripe", "Docker"],
+    stats: [
+      { value: "60", label: "Property groups monitored" },
+      { value: "95%", label: "Filter recall (200 labelled messages)" },
+      { value: "4", label: "Languages" },
+      { value: "293", label: "Automated tests" },
+    ],
+    demonstrates: [
+      "Async multi-service Python design",
+      "SKIP LOCKED job queue on Postgres",
+      "Stripe subscriptions with signed webhooks",
+      "HMAC-verified Telegram Mini App login",
+      "CI/CD with watchdog alerts and backups",
+    ],
+    status: "live",
+    images: [],
+  },
+  {
+    slug: "aqms",
+    tier: "fullstack",
+    fullstackGroup: "client",
+    name: "AQMS",
+    tagline: "AI-assisted quotation and invoicing system for a workshop",
+    industry: "Automotive",
+    location: "Tamarin, Mauritius",
+    period: "May 2026 – Jul 2026",
+    badges: ["Full-Stack", "Go", "AI"],
+    summary:
+      "Replaced a workshop's spreadsheet estimating with a live system for estimates, invoices and appointments — AI drafts quotes in under a minute.",
+    description: [
+      "An automated quotation management system that replaced a workshop's spreadsheet estimating with a live system for estimates, invoices and appointments. In daily use, with 382 customers and 75 invoices in production.",
+      "Claude Haiku drafts estimates from plain-text job descriptions, with nothing saved until a person confirms, and branded PDF quotes are emailed to customers. The owner reports quote time falling from 10–15 minutes to under 1 minute.",
+      "A hexagonal Go (Gin) backend with 77 API routes, JWT auth, row-level security and rate limiting, covered by 141 Go tests and a CI pipeline that deploys to a Docker VPS. The 23-screen Next.js admin includes a KPI dashboard, invoicing and a calendar feed.",
+    ],
+    stack: ["Go (Gin)", "Next.js", "Supabase", "Claude API", "Docker", "GitHub Actions"],
+    stats: [
+      { value: "<1 min", label: "Quote time (from 10–15 min)" },
+      { value: "382", label: "Customers in production" },
+      { value: "77", label: "API routes" },
+      { value: "141", label: "Go tests" },
+    ],
+    demonstrates: [
+      "LLM drafting with human confirmation",
+      "Hexagonal Go architecture",
+      "JWT auth, row-level security, rate limiting",
+      "Branded PDF generation and email",
+      "CI/CD to a Docker VPS",
+    ],
+    status: "live",
+    images: [],
+  },
+  {
+    slug: "gelato-platform",
+    tier: "fullstack",
+    fullstackGroup: "client",
+    name: "Gelato Platform",
+    tagline: "Online ordering and admin system for a dessert shop",
+    industry: "Food & hospitality",
+    location: "Flic en Flac, Mauritius",
+    period: "Jul 2026 – Present",
+    badges: ["Full-Stack", "Payments"],
+    summary:
+      "Ordering system for a dessert shop — cake pre-orders, guest checkout, scheduled pickup or delivery, and a 22-screen admin.",
+    description: [
+      "An online ordering system for a dessert shop: cake pre-orders, take-home tubs, guest checkout, scheduled pickup or delivery, and Peach Payments (3-D Secure cards, Blink and MauCAS). Pre-launch, with all payment methods passing sandbox tests.",
+      "The backend is designed around money safety — payment webhooks that are safe to receive twice, no preparation until an order is paid, refunds that need a second approver, and a transactional outbox that sends emails with retries.",
+      "A 22-screen admin dashboard covers kitchen and counter queues, refunds, sales reports, staff permissions and two-step login, backed by a 31-table Postgres schema with row-level security.",
+    ],
+    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "Peach Payments", "Playwright"],
+    stats: [
+      { value: "22", label: "Admin screens" },
+      { value: "31", label: "Postgres tables" },
+      { value: "323", label: "Unit tests" },
+      { value: "3", label: "Payment methods" },
+    ],
+    demonstrates: [
+      "Idempotent payment webhooks",
+      "Four-eyes refund approval",
+      "Transactional outbox for email",
+      "Row-level security on Postgres",
+      "Playwright end-to-end tests in CI",
+    ],
+    status: "in-development",
+    images: [],
+  },
+  {
     slug: "lifestyle-aviation",
     tier: "fullstack",
     fullstackGroup: "client",
-    name: "Lifestyle Aviation Jet Limited",
-    tagline: "Private jet charter booking platform",
-    summary: "Fullstack private jet booking platform built for a luxury charter company.",
+    name: "Lifestyle Aviation",
+    tagline: "Private jet charter website and staff dashboard",
+    industry: "Aviation",
+    location: "Nairobi, Kenya",
+    period: "Jan 2024 – Sep 2026",
+    badges: ["Full-Stack", "Next.js"],
+    summary:
+      "39-page private jet charter website with a 3-step quote form and an 18-screen staff dashboard for handling real booking requests.",
     description: [
-      "A fullstack booking platform for a private jet charter company — visitors browse aircraft and request charters, with an admin side for managing listings and enquiries.",
-      "Delivered as a freelance engagement, the site is live and in active use by the client.",
+      "A charter website for a private jet company with 39 pages, including a 3-step quote form, fleet and route pages and a journal. The company uses it to receive and handle real charter booking requests.",
+      "Built on a Supabase Postgres schema of 21 tables with 44 row-level security policies, and server actions that re-check staff access. An 18-screen staff dashboard handles lead workflows and email logs, and lead capture is protected with Turnstile, honeypot checks and rate limits so no lead or failed email goes unseen.",
     ],
-    stack: ["React", "Node.js", "Express", "MongoDB"],
-    status: "completed",
+    stack: ["Next.js", "TypeScript", "Supabase", "Resend", "Turnstile"],
+    stats: [
+      { value: "39", label: "Public pages" },
+      { value: "21", label: "Postgres tables" },
+      { value: "44", label: "Row-level security policies" },
+      { value: "18", label: "Staff dashboard screens" },
+    ],
+    status: "live",
     live: "https://lifestyleaviationjet.com/",
     images: ["/aviation.png"],
   },
@@ -695,7 +851,7 @@ export const projects: Project[] = [
       "A two-sided rental marketplace where property owners list spaces and tenants browse and book — covering listings, search, and booking flows end to end.",
     ],
     stack: ["React", "Node.js", "Express", "MongoDB"],
-    status: "completed",
+    status: "live",
     live: "https://lakazhub.com/",
     images: ["/Lakaz.png"],
   },
@@ -710,7 +866,7 @@ export const projects: Project[] = [
       "An AI assistant that streamlines employee onboarding — answering questions over company policies and documents using a retrieval-augmented generation (RAG) pipeline.",
     ],
     stack: ["Python", "LangChain", "OpenAI", "Next.js"],
-    status: "completed",
+    status: "live",
     live: "https://onboard-zeta-red.vercel.app/",
     images: ["/Onboard.png"],
   },
@@ -743,6 +899,55 @@ export const projects: Project[] = [
     status: "in-development",
     live: "https://rezy-nine.vercel.app/",
     images: ["/Rezy.png"],
+  },
+  {
+    slug: "object-classification",
+    tier: "fullstack",
+    fullstackGroup: "ml",
+    name: "Object Classification",
+    tagline: "Computer vision classifier comparing CNN, MobileNetV2 and YOLOv8",
+    period: "Oct 2025 – Nov 2025",
+    badges: ["Computer Vision", "ML"],
+    summary:
+      "8-class image classifier with a Streamlit app for upload or webcam input — transfer learning reached 96.5% accuracy.",
+    description: [
+      "An image classifier for 8 everyday objects (laptop, monitor, keyboard, mouse, notebook, pen, mug and bottle), built for an AI in Robotics module, with a Streamlit app for image upload or live webcam input.",
+      "A baseline CNN (84%), a transfer-learning model on frozen MobileNetV2 (96.5%) and a YOLOv8 classifier (96.3%) were trained and compared on held-out evaluation data. The pipeline includes data augmentation, confusion matrices and model comparison, plus letterbox resizing, CLAHE enhancement and optional test-time augmentation for webcam input.",
+    ],
+    stack: ["Python", "TensorFlow/Keras", "YOLOv8", "MobileNetV2", "Streamlit"],
+    stats: [
+      { value: "8", label: "Object classes" },
+      { value: "84%", label: "Baseline CNN" },
+      { value: "96.5%", label: "MobileNetV2 transfer learning" },
+      { value: "96.3%", label: "YOLOv8 classifier" },
+    ],
+    status: "completed",
+    images: [],
+  },
+  {
+    slug: "data-science-ml",
+    tier: "fullstack",
+    fullstackGroup: "ml",
+    name: "Data Science & ML Projects",
+    tagline: "Churn, pricing, forecasting, recommenders and sentiment analysis",
+    period: "Jan 2025",
+    badges: ["Data Science", "ML"],
+    summary:
+      "Predictive models for churn (90% accuracy with XGBoost), house prices and stock forecasts, plus recommender and sentiment studies.",
+    description: [
+      "A set of predictive modelling projects: customer churn with XGBoost (90% accuracy), house prices (five models compared, gradient boosting best) and 30-day Apple stock forecasts with LSTM and ARIMA.",
+      "Also compared KNN, TF-IDF and BERT recommenders on Netflix data, and ran ChatGPT customer sentiment analysis with NLTK, VADER and logistic regression, with results presented in Tableau.",
+      "Models were chosen by comparing them on the same data and explaining the result — for example ARIMA over LSTM for the time series, and TF-IDF over BERT when data is limited.",
+    ],
+    stack: ["Python", "XGBoost", "LSTM", "ARIMA", "BERT", "NLTK", "Tableau"],
+    stats: [
+      { value: "90%", label: "Churn model accuracy (XGBoost)" },
+      { value: "5", label: "House-price models compared" },
+      { value: "30-day", label: "Stock forecast horizon" },
+      { value: "3", label: "Recommenders compared" },
+    ],
+    status: "completed",
+    images: [],
   },
   {
     slug: "travel-agency",
@@ -810,12 +1015,17 @@ export const fullstackGroups: { id: FullstackGroup; label: string; sub: string }
   {
     id: "client",
     label: "Freelance & Contract Work",
-    sub: "Real products built for real clients — live, shipped, and in active use.",
+    sub: "Real products built for clients in the UAE, Kenya and Mauritius — live, shipped, and in active use.",
   },
   {
     id: "ai",
     label: "AI-Integrated Applications",
     sub: "Full-stack tools powered by LLMs, RAG pipelines, and generative AI.",
+  },
+  {
+    id: "ml",
+    label: "Machine Learning & Data Science",
+    sub: "Computer vision and predictive models — compared on the same data and explained.",
   },
   {
     id: "fullstack",
@@ -825,13 +1035,45 @@ export const fullstackGroups: { id: FullstackGroup; label: string; sub: string }
 ]
 
 export const statusLabel: Record<ProjectStatus, string> = {
-  completed: "Live",
+  live: "Live",
+  completed: "Completed",
   "in-development": "In progress",
   planned: "Planned",
 }
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug)
+}
+
+/**
+ * Projects worth indexing: anything that exists (live or in progress).
+ * "Planned" entries have no real repo or content yet, so they are kept out of
+ * the sitemap and marked noindex to avoid thin pages.
+ */
+export function isIndexable(p: Project): boolean {
+  return p.status !== "planned"
+}
+
+export function indexableProjects(): Project[] {
+  return projects.filter(isIndexable)
+}
+
+/** Client work shown on the homepage — live systems first, then in-progress builds. */
+export function clientProjects(): Project[] {
+  const client = projects.filter((p) => p.fullstackGroup === "client")
+  return [...client.filter((p) => p.status === "live"), ...client.filter((p) => p.status !== "live")]
+}
+
+/** Personal / study projects listed on /projects (everything full-stack that isn't client work). */
+export function personalProjects(): Project[] {
+  return projects.filter((p) => p.tier === "fullstack" && p.fullstackGroup !== "client")
+}
+
+/** Where a project's "back" link should point. */
+export function projectHome(p: Project): { href: string; label: string } {
+  return p.tier === "fullstack" && p.fullstackGroup !== "client"
+    ? { href: "/projects", label: "Personal projects" }
+    : { href: "/#projects", label: "Projects" }
 }
 
 export function projectsByTier(tier: Tier): Project[] {

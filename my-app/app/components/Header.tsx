@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
-import { Mail } from "lucide-react"
+import { Download, Mail } from "lucide-react"
+import { CONTACT } from "@/lib/site"
 
 const navItems = [
   { name: "Home",       href: "#home" },
@@ -32,17 +33,17 @@ function WhatsAppIcon({ className }: { className?: string }) {
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/MathewM27",
+    href: CONTACT.github,
     Icon: GithubIcon,
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/23059300798",
+    href: CONTACT.whatsapp,
     Icon: WhatsAppIcon,
   },
   {
     label: "Email",
-    href: "mailto:mathewsmwangi6927@gmail.com",
+    href: `mailto:${CONTACT.email}`,
     Icon: Mail,
   },
 ]
@@ -117,8 +118,17 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Desktop social icons */}
+          {/* Desktop social icons + resume */}
           <div className="hidden shrink-0 items-center gap-1 md:flex">
+            <a
+              href={CONTACT.resume}
+              download={CONTACT.resumeFileName}
+              className="mr-2 flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-black transition-colors hover:bg-orange-500 hover:text-white"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Resume</span>
+              <span className="sr-only lg:hidden">Download resume</span>
+            </a>
             {socialLinks.map(({ label, href, Icon }) => (
               <motion.a
                 key={label}
@@ -180,8 +190,16 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Mobile social row */}
+          {/* Mobile social row + resume */}
           <div className="flex flex-wrap items-center gap-2 border-t border-gray-800 px-4 py-3">
+            <a
+              href={CONTACT.resume}
+              download={CONTACT.resumeFileName}
+              className="flex items-center gap-2 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-black transition-colors hover:bg-orange-500 hover:text-white"
+            >
+              <Download className="h-4 w-4" />
+              Download resume
+            </a>
             {socialLinks.map(({ label, href, Icon }) => (
               <a
                 key={label}

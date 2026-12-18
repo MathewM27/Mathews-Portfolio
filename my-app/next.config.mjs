@@ -1,13 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
+    // No ESLint config is set up in this project yet.
     ignoreDuringBuilds: true,
   },
-  typescript: {
-    ignoreBuildErrors: true,
-  },
   images: {
-    unoptimized: true,
+    // Serve resized AVIF/WebP instead of multi-MB originals (Vercel image optimisation).
+    formats: ["image/avif", "image/webp"],
   },
 }
 

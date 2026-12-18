@@ -6,6 +6,7 @@ import {
   ClipboardList,
   Code2,
   Compass,
+  CreditCard,
   LifeBuoy,
   Layers,
   Network,
@@ -30,7 +31,7 @@ const principles = [
   {
     icon: ClipboardList,
     title: "Discovery & project outline",
-    body: "Every engagement starts with a discovery call to understand your problem, goals, and constraints. From it I produce a clear project outline and scope before any work begins.",
+    body: "Every project starts with a discovery call to understand how your business runs today — the spreadsheets, paperwork and manual steps — and what you want to automate. From it I produce a clear outline and scope before any work begins.",
   },
   {
     icon: RefreshCw,
@@ -39,13 +40,13 @@ const principles = [
   },
   {
     icon: Video,
-    title: "Fully remote",
-    body: "All collaboration happens remotely. Discovery and progress calls run over Microsoft Teams or Google Meet, keeping communication clear, scheduled, and documented.",
+    title: "Remote-first, Dubai & Nairobi",
+    body: "Calls run over Google Meet, Microsoft Teams or WhatsApp, so I work with clients anywhere. I'm based between Dubai and Nairobi, so meeting in person there is possible when it helps.",
   },
   {
     icon: Compass,
     title: "End-to-end ownership",
-    body: "I run each project independently as the product manager — owning planning, design decisions, and implementation from the first call to final delivery.",
+    body: "You deal with one person from the first call to launch and beyond. I own planning, design decisions, building, deployment and support — no hand-offs between agencies or freelancers.",
   },
 ]
 
@@ -66,43 +67,43 @@ const services = [
   {
     icon: Network,
     step: "01",
-    title: "Architecture & System Design",
-    body: "If you don't already have a system design, I architect it — selecting the right design patterns, data models, and infrastructure topology for your problem.",
+    title: "Map the business",
+    body: "I map your workflow — customers, orders, payments, staff — and design the system and dashboard around it, including where AI can save time.",
   },
   {
     icon: Code2,
     step: "02",
-    title: "Implementation",
-    body: "Building the system to spec — including a proper testing setup and CI/CD pipelines, so the codebase ships production-ready and stays maintainable.",
+    title: "Build & automate",
+    body: "Building the dashboard, customer apps, payments and AI features to spec — with automated tests and CI/CD, so it ships production-ready and stays maintainable.",
   },
   {
     icon: Rocket,
     step: "03",
-    title: "Deployment",
-    body: "Shipping to production — provisioning infrastructure, configuring environments, and deploying the final build so the system runs live.",
+    title: "Launch & support",
+    body: "Deploying the system live with monitoring and nightly backups, then supporting your team as they start running the business from it.",
   },
 ]
 
 const specialty = [
   {
     icon: Layers,
-    title: "Full-Stack Development",
+    title: "Custom Business Software",
     level: "Primary focus",
-    body: "End-to-end product delivery — Go backend through to React/Next.js front end, shipped as a complete system.",
+    body: "Full-stack systems that run a business from one dashboard — web, mobile and admin, built end to end with Next.js, React and Go.",
     accent: true,
   },
   {
-    icon: Server,
-    title: "Backend & Distributed Systems",
+    icon: Sparkles,
+    title: "AI Integration & Automation",
     level: "Core strength",
-    body: "APIs, distributed systems, databases, and server-side infrastructure — the depth behind the full-stack work.",
+    body: "AI that drafts quotes, reads photos and filters leads — built into your workflow, with a person approving the final step.",
     accent: false,
   },
   {
-    icon: Sparkles,
-    title: "AI Integration",
-    level: "Special circumstance",
-    body: "Taken on selectively — only for projects that are specifically built around AI features.",
+    icon: CreditCard,
+    title: "Payments & Integrations",
+    level: "Built in",
+    body: "M-Pesa, Stripe and Peach Payments, plus WhatsApp, SMS, email and Telegram — connected so money and messages flow automatically.",
     accent: false,
   },
 ]
@@ -122,7 +123,7 @@ const outOfScope = [
   },
   {
     title: "Marketing & graphic design",
-    body: "The focus is engineering and infrastructure — marketing assets and graphic design are out of scope.",
+    body: "The focus is software and automation — marketing assets and graphic design are out of scope.",
   },
 ]
 
@@ -280,8 +281,8 @@ export default function ProcessPlan() {
         >
           <h2 className="text-3xl font-bold text-white sm:text-4xl md:text-5xl">How I Work</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-400 sm:text-base">
-            An independent, end-to-end engineering service — here is how I run a project, what I
-            deliver, and where my focus lies.
+            One engineer, end to end — here is how I take a business from manual work to a custom
+            system, what I deliver, and where my focus lies.
           </p>
         </motion.div>
 

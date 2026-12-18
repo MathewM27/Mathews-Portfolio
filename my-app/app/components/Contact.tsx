@@ -1,7 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Mail } from "lucide-react"
+import { Download, Mail } from "lucide-react"
+import { CONTACT } from "@/lib/site"
 
 function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -24,19 +25,26 @@ const contacts = [
     Icon: WhatsAppIcon,
     title: "WhatsApp",
     value: "Let's link quicker",
-    href: "https://wa.me/23059300798",
+    href: CONTACT.whatsapp,
   },
   {
     Icon: Mail,
     title: "Email",
     value: "Send me a mail",
-    href: "mailto:mathewsmwangi6927@gmail.com",
+    href: `mailto:${CONTACT.email}`,
+  },
+  {
+    Icon: Download,
+    title: "Resume",
+    value: "Download my CV (PDF)",
+    href: CONTACT.resume,
+    download: CONTACT.resumeFileName,
   },
   {
     Icon: LinkedInIcon,
     title: "LinkedIn",
     value: "Connect with me",
-    href: "https://www.linkedin.com/in/mathews-mwangi-972839219/",
+    href: CONTACT.linkedin,
   },
 ]
 
@@ -53,7 +61,7 @@ export default function Contact() {
         >
           <h2 className="text-3xl sm:text-5xl font-bold text-white mb-4">Let's Work Together</h2>
           <p className="text-sm sm:text-lg text-gray-200 max-w-2xl mx-auto">
-            Whether you need a Go backend, an end-to-end product, or just want to talk tech — feel free to reach out.
+            Based in Dubai, UAE and Nairobi, Kenya. Whether you need a Go backend, an end-to-end product, or just want to talk tech — feel free to reach out.
           </p>
         </motion.div>
 
@@ -70,6 +78,9 @@ export default function Contact() {
             <p className="text-gray-200 text-sm sm:text-lg leading-relaxed">
               I'm always open to discussing new opportunities and interesting projects. Whether you need a Go backend, an end-to-end web product, or you're building something AI-powered — or just want to link and talk tech — don't hesitate to get in touch.
             </p>
+            <p className="mt-4 text-gray-400 text-sm sm:text-base leading-relaxed">
+              I work with startups and businesses across Dubai, Abu Dhabi and the wider UAE, in Nairobi and across Kenya, and remotely with teams worldwide.
+            </p>
           </motion.div>
 
           {/* Contact Info */}
@@ -81,12 +92,13 @@ export default function Contact() {
             viewport={{ once: true }}
           >
             <div className="space-y-6">
-              {contacts.map(({ Icon, title, value, href }, index) => (
+              {contacts.map(({ Icon, title, value, href, download }, index) => (
                 <motion.a
                   key={title}
                   href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(download
+                    ? { download }
+                    : { target: "_blank", rel: "noopener noreferrer" })}
                   className="flex items-center gap-4 p-4 bg-black border border-gray-800 rounded-2xl transition-colors duration-200 group"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}

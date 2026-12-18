@@ -15,12 +15,16 @@ function GithubIcon({ className }: { className?: string }) {
 import {
   getProject,
   projects,
+  isIndexable,
+  projectHome,
   statusLabel,
   tierMeta,
   type GalleryShot,
+  type Project,
   type ProjectGallery,
   type ProjectStatus,
 } from "../../data/projects"
+import { SITE_NAME, SITE_URL } from "@/lib/site"
 
 export const dynamicParams = false
 
@@ -36,20 +40,69 @@ export async function generateMetadata({
   const { slug } = await params
   const project = getProject(slug)
   if (!project) return { title: "Project not found" }
+  const title = `${project.name} — ${project.tagline}`
+  // Social image comes from ./opengraph-image.tsx (generated per project).
   return {
-    title: project.name,
+    title,
     description: project.summary,
+    keywords: [...project.stack, ...(project.badges ?? []), "Mathews Mwangi", "Dubai"],
     alternates: { canonical: `/projects/${slug}` },
+    robots: isIndexable(project) ? { index: true, follow: true } : { index: false, follow: true },
     openGraph: {
+      type: "article",
+      locale: "en_AE",
+      siteName: SITE_NAME,
+      url: `${SITE_URL}/projects/${slug}`,
       title: `${project.name} | Mathews Mwangi`,
       description: project.summary,
-      images: project.images.length ? project.images : [{ url: "/OG.png", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.name} | Mathews Mwangi`,
+      description: project.summary,
     },
   }
 }
 
+function projectJsonLd(project: Project) {
+  const url = `${SITE_URL}/projects/${project.slug}`
+  const work = {
+    "@context": "https://schema.org",
+    "@type": project.github && !project.live ? "SoftwareSourceCode" : "CreativeWork",
+    "@id": `${url}#work`,
+    name: project.name,
+    headline: project.tagline,
+    description: project.summary,
+    url,
+    image: project.images[0] ? `${SITE_URL}${project.images[0]}` : `${url}/opengraph-image`,
+    keywords: project.stack.join(", "),
+    creator: { "@id": `${SITE_URL}/#person`, "@type": "Person", name: SITE_NAME },
+    inLanguage: "en",
+    creativeWorkStatus: statusLabel[project.status],
+    ...(project.location && { locationCreated: { "@type": "Place", name: project.location } }),
+    ...(project.github && { codeRepository: project.github }),
+    ...(project.live && { sameAs: project.live }),
+  }
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: projectHome(project).label,
+        item: `${SITE_URL}${projectHome(project).href}`,
+      },
+      { "@type": "ListItem", position: 3, name: project.name, item: url },
+    ],
+  }
+  return [work, breadcrumbs]
+}
+
 const statusStyle: Record<ProjectStatus, string> = {
-  completed: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+  live: "text-emerald-400 border-emerald-500/30 bg-emerald-500/10",
+  completed: "text-sky-400 border-sky-500/30 bg-sky-500/10",
   "in-development": "text-orange-400 border-orange-500/30 bg-orange-500/10",
   planned: "text-gray-400 border-gray-700 bg-gray-900",
 }
@@ -179,6 +232,7 @@ export default async function ProjectPage({
   if (!project) notFound()
 
   const cover = project.images[0]
+  const home = projectHome(project)
   const primary = project.live
     ? { href: project.live, label: "Visit live site", Icon: ExternalLink }
     : project.github
@@ -191,6 +245,13 @@ export default async function ProjectPage({
 
   return (
     <main className="min-h-screen bg-black text-white">
+      {projectJsonLd(project).map((schema, i) => (
+        <script
+          key={i}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       {/* Slim header */}
       <header className="sticky top-0 z-50 border-b border-gray-800 bg-black/85 backdrop-blur">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3 sm:px-6">
@@ -199,18 +260,22 @@ export default async function ProjectPage({
             <img src="/Mathews-dark.svg" alt="Mathews Mwangi" className="h-8 w-auto" />
           </Link>
           <Link
-            href="/#projects"
+            href={home.href}
             className="flex items-center gap-1.5 text-sm text-gray-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to projects
+            Back to {home.label.toLowerCase()}
           </Link>
         </div>
       </header>
 
       <article className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
         {/* Hero: title + content left, visual right — single unified grid so both columns start at the same top */}
-        <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div
+          className={`grid gap-8 lg:gap-12 ${
+            cover || project.architectureImage || project.architecture ? "lg:grid-cols-2" : "max-w-3xl"
+          }`}
+        >
           <div className="flex flex-col">
             {/* Tier / status badges */}
             <div className="flex flex-wrap items-center gap-2">
@@ -228,6 +293,11 @@ export default async function ProjectPage({
               {project.name}
             </h1>
             <p className="mt-2 text-base text-gray-400 sm:text-lg">{project.tagline}</p>
+            {(project.location || project.period) && (
+              <p className="mt-2 font-mono text-xs text-gray-500">
+                {[project.location, project.period].filter(Boolean).join(" · ")}
+              </p>
+            )}
 
             {project.badges && (
               <div className="mt-4 flex flex-wrap gap-2">
@@ -370,11 +440,11 @@ export default async function ProjectPage({
         {/* Footer nav */}
         <div className="mt-14 border-t border-gray-800 pt-6">
           <Link
-            href="/#projects"
+            href={home.href}
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-gray-400 transition-colors hover:text-white"
           >
             <ArrowLeft className="h-4 w-4" />
-            All projects
+            All {home.label.toLowerCase()}
           </Link>
         </div>
       </article>

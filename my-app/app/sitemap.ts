@@ -1,35 +1,44 @@
 import type { MetadataRoute } from "next"
-import { projects } from "./data/projects"
+import { indexableProjects } from "./data/projects"
+import { SITE_UPDATED, SITE_URL } from "@/lib/site"
 
-const SITE = "https://mathews-mwangi.com"
+const LEGAL_UPDATED = "2026-06-01"
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const projectPages: MetadataRoute.Sitemap = projects.map((p) => ({
-    url: `${SITE}/projects/${p.slug}`,
-    lastModified: new Date(),
+  const lastModified = new Date(SITE_UPDATED)
+
+  const projectPages: MetadataRoute.Sitemap = indexableProjects().map((p) => ({
+    url: `${SITE_URL}/projects/${p.slug}`,
+    lastModified,
     changeFrequency: "monthly",
-    priority: 0.7,
+    priority: p.tier === "flagship" || p.fullstackGroup === "client" ? 0.9 : p.status === "live" || p.status === "completed" ? 0.7 : 0.5,
   }))
 
   return [
     {
-      url: SITE,
-      lastModified: new Date(),
+      url: SITE_URL,
+      lastModified,
       changeFrequency: "weekly",
       priority: 1,
     },
+    {
+      url: `${SITE_URL}/projects`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
     ...projectPages,
     {
-      url: `${SITE}/privacy`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/privacy`,
+      lastModified: new Date(LEGAL_UPDATED),
       changeFrequency: "yearly",
-      priority: 0.3,
+      priority: 0.2,
     },
     {
-      url: `${SITE}/terms`,
-      lastModified: new Date(),
+      url: `${SITE_URL}/terms`,
+      lastModified: new Date(LEGAL_UPDATED),
       changeFrequency: "yearly",
-      priority: 0.3,
+      priority: 0.2,
     },
   ]
 }

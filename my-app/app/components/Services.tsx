@@ -1,36 +1,36 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Server, Layers } from "lucide-react"
+import { LayoutDashboard, Sparkles } from "lucide-react"
 
 const services = [
   {
-    icon: Server,
-    category: "Backend & Distributed Engineering",
+    icon: LayoutDashboard,
+    category: "Custom Business Software",
     description:
-      "Designing and building production-grade distributed systems — from real-time data pipelines to cloud-native microservice infrastructure.",
+      "Software built around how your business actually runs — replacing spreadsheets, paper and WhatsApp threads with one dashboard that manages everything in one place.",
     expertise: [
-      "Real-time streaming systems (WebSocket, MQTT, Kafka)",
-      "Distributed backends in Go — queues, caches, rate limiters",
-      "Cloud infrastructure on GCP/AWS with Kubernetes & Terraform",
-      "Full observability stacks — Prometheus, Grafana, OpenTelemetry",
-      "Domain-Driven Design across bounded service contexts",
+      "Admin dashboards for bookings, orders, quotes and invoices",
+      "Customer, staff and role-based access management",
+      "Payments built in — M-Pesa, Stripe, Peach Payments",
+      "Automated emails, WhatsApp and SMS notifications",
+      "Web and mobile apps for your customers and team",
     ],
-    stack: ["Go", "Kafka", "Redis", "PostgreSQL", "Kubernetes", "Docker", "Terraform", "GCP"],
+    stack: ["Next.js", "React", "TypeScript", "Go", "PostgreSQL", "Supabase", "React Native"],
   },
   {
-    icon: Layers,
-    category: "Freelance — Full-stack & AI Integration",
+    icon: Sparkles,
+    category: "AI Integration & Automation",
     description:
-      "End-to-end product delivery for clients and personal builds — web platforms, mobile apps, and AI-powered tools shipped from idea to production.",
+      "AI added where it saves real time — with a person kept in control of the final step, so nothing important happens without a check.",
     expertise: [
-      "Full-stack web applications (Next.js, React, Node.js)",
-      "Mobile apps with React Native",
-      "AI integration — RAG pipelines, LLM-powered features",
-      "Agentic AI workflows and chatbot assistants",
-      "Client CMS, booking, and marketplace platforms",
+      "AI-drafted quotes and documents from plain-text descriptions",
+      "Reading photos and documents with AI vision",
+      "Smart filtering and alerts for leads and enquiries",
+      "Chat assistants over your own documents and policies",
+      "Workflow automation between the tools you already use",
     ],
-    stack: ["Next.js", "React Native", "Node.js", "Python", "LangChain", "OpenAI", "PostgreSQL", "Supabase"],
+    stack: ["Claude API", "Claude vision", "Python", "LangChain", "n8n", "Telegram Bot API", "WhatsApp Cloud API"],
   },
 ]
 
@@ -48,7 +48,7 @@ export default function Services() {
         >
           <h2 className="text-3xl font-bold text-white sm:text-5xl">What I Offer</h2>
           <p className="mx-auto mt-3 max-w-2xl text-sm text-gray-400 sm:text-base">
-            Distributed systems engineering and full-stack product delivery — from architecture to deployment.
+            Custom software and AI automation for business owners — from understanding how you work to a live system your team uses every day.
           </p>
         </motion.div>
 

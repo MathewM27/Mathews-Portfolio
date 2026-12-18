@@ -2,33 +2,33 @@
 
 import { motion } from "framer-motion"
 import Image from "next/image"
+import { LOCATION_LABEL } from "@/lib/site"
 
 
 const stackTiers = [
   {
-    label: "Primary",
-    sublabel: "what you're hired for",
-    tags: ["Go", "PostgreSQL", "Redis", "MQTT", "WebSockets", "Event-driven", "DDD"],
+    label: "Full-stack",
+    sublabel: "web and mobile products",
+    tags: ["TypeScript", "React", "Next.js", "React Native (Expo)", "Tailwind CSS", "Go", "Python"],
     accent: "text-white border-gray-700 bg-gray-900",
   },
   {
-    label: "Infrastructure",
-    sublabel: "what you own end-to-end",
-    tags: ["Docker", "GitHub Actions", "Linux", "Nginx", "Prometheus", "Grafana", "Hetzner VPS"],
+    label: "AI & automation",
+    sublabel: "where it saves real time",
+    tags: ["Claude API", "Claude vision", "Prompt engineering", "LangChain", "YOLO", "TensorFlow", "n8n"],
+    accent: "text-white border-gray-700 bg-gray-900",
+  },
+  {
+    label: "Data & integrations",
+    sublabel: "payments, messaging, records",
+    tags: ["PostgreSQL", "Supabase", "Redis", "M-Pesa (Daraja)", "Stripe", "Peach Payments", "WhatsApp Cloud API", "Telegram Bot API"],
     accent: "text-gray-300 border-gray-800 bg-gray-950",
   },
   {
-    label: "Full-stack & Frontend",
-    sublabel: "shipped end-to-end",
-    tags: ["TypeScript", "React", "Next.js", "React Native", "Tailwind CSS"],
+    label: "Shipping & quality",
+    sublabel: "deployed, tested, backed up",
+    tags: ["Docker", "GitHub Actions", "Vercel", "Linux VPS", "Caddy", "Playwright", "Vitest", "Go test"],
     accent: "text-gray-300 border-gray-800 bg-gray-950",
-  },
-  {
-    label: "Building toward",
-    sublabel: "actively in progress",
-    tags: ["Kafka", "Kubernetes", "gRPC", "Terraform"],
-    accent: "text-gray-500 border-dashed border-gray-800 bg-transparent",
-    dashed: true,
   },
 ]
 
@@ -72,13 +72,13 @@ export default function About() {
             {/* Identity */}
             <div className="flex flex-col gap-1 items-center text-center md:items-start md:text-left">
               <h2 className="text-lg font-bold text-white">Mathews Mwangi</h2>
-              <p className="text-xs text-gray-400 font-mono">Full-Stack Software Engineer</p>
+              <p className="text-xs text-gray-400 font-mono">Full-Stack Developer & AI Engineer</p>
               <p className="text-xs text-gray-600 flex items-center gap-1 mt-0.5">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-3 h-3 flex-shrink-0">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                 </svg>
-                Port Louis, Mauritius
+                {LOCATION_LABEL}
               </p>
             </div>
 
@@ -97,15 +97,15 @@ export default function About() {
               <p className="text-gray-500 text-[10px] font-mono uppercase tracking-widest">The story</p>
 
               <p className="text-white text-sm sm:text-base leading-relaxed">
-                I&apos;m a full-stack software engineer with a backend core. I build distributed systems in Go and take them all the way to the screen — from event-driven pipelines and real-time infrastructure to the React and Next.js front ends on top.
+                I&apos;m a freelance <span className="font-semibold">full-stack developer and AI engineer</span>. I build custom software that automates the day-to-day of a business and brings everything into one dashboard: bookings, quotes, invoices, payments, customers and staff.
               </p>
 
               <p className="text-gray-400 text-sm leading-relaxed">
-                Most of my work started with a problem I felt directly. <span className="text-white">Alebus</span> came from standing at a bus stop for 45 minutes with no idea when the next bus was coming — so I built the whole thing: a Go event-driven backend, a React Native commuter app, and a Next.js operator dashboard. <span className="text-white">Lakazhub</span> came from watching people navigate long-term rentals entirely through WhatsApp groups. I find a problem, understand the domain, and build from architecture through to the screen.
+                I work mostly with business owners, across very different industries: <span className="text-white">aviation</span> (a private jet charter platform), <span className="text-white">automotive</span> (an AI quoting system that took a workshop&apos;s quotes from 10–15 minutes to under one), <span className="text-white">food & hospitality</span> (online ordering and a kitchen dashboard for a dessert shop) and <span className="text-white">real estate</span> (rent and water billing with M-Pesa, and a lead bot for Dubai property brokers). Clients are in the UAE, Kenya and Mauritius.
               </p>
 
               <p className="text-gray-400 text-sm leading-relaxed">
-                My core is backend — I work primarily in <span className="text-white font-mono">Go</span> and have been going deep on distributed systems — Kafka, Kubernetes, gRPC — as the natural next layer of what I build. But I ship end-to-end: the React/Next.js front end is part of the product, not an afterthought.
+                I add AI where it actually saves time — drafting quotes, reading meter photos, filtering leads — and always keep a person in control of the final step. I own each project end to end, from understanding how the business runs to architecture, deployment and support after launch.
               </p>
             </div>
 
