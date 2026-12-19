@@ -17,9 +17,6 @@ export const DEFAULT_DESCRIPTION =
 export const CONTACT = {
   email: "mathewsmwangi6927@gmail.com",
   whatsapp: "https://wa.me/971554799681",
-  /** Served from /public — replace the file to update the resume */
-  resume: "/Mathews_Mwangi_Resume.pdf",
-  resumeFileName: "Mathews_Mwangi_Resume.pdf",
   github: "https://github.com/MathewM27",
   linkedin: "https://www.linkedin.com/in/mathews-mwangi-972839219/",
 }

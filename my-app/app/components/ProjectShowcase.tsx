@@ -2,7 +2,7 @@
 
 import React, { Fragment, useCallback, useEffect, useRef, useState } from "react"
 import { motion } from "framer-motion"
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, FolderOpen, Hammer, MapPin } from "lucide-react"
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, FolderOpen, Hammer, Lock, MapPin } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { DeviceComposite } from "./DeviceFrames"
@@ -157,7 +157,7 @@ function FlagshipCard({ project }: { project: Project }) {
             </div>
 
             <span className="mt-7 inline-flex items-center gap-1.5 self-start rounded-full bg-white px-5 py-2 text-sm font-semibold text-black transition-colors group-hover:bg-orange-500 group-hover:text-white">
-              View case study
+              View project
               <ArrowRight className="h-4 w-4" />
             </span>
           </div>
@@ -403,7 +403,7 @@ function FullstackCard({ project }: { project: Project }) {
             // Placeholder until screenshots are added
             <div className="flex h-full flex-col justify-between bg-gradient-to-br from-gray-900 via-gray-950 to-black p-4">
               <span className="font-mono text-[10px] uppercase tracking-widest text-orange-500/80">
-                {project.badges?.slice(0, 2).join(" · ") ?? "Case study"}
+                {project.badges?.slice(0, 2).join(" · ") ?? "Project"}
               </span>
               <div>
                 <p className="text-xl font-extrabold tracking-tight text-white/90">{project.name}</p>
@@ -492,14 +492,11 @@ function ClientVisual({ project, wide }: { project: Project; wide?: boolean }) {
 
 function ClientCard({ project, wide, index }: { project: Project; wide?: boolean; index: number }) {
   return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className={`group block h-full ${wide ? "lg:col-span-2" : ""}`}
-    >
+    <div className={`group h-full ${wide ? "lg:col-span-2" : ""}`}>
       <motion.article
         {...fadeUp}
         transition={{ duration: 0.5, delay: (index % 2) * 0.1 }}
-        className={`h-full overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-950 to-black transition-colors group-hover:border-gray-600 ${
+        className={`relative h-full overflow-hidden rounded-2xl border border-gray-800 bg-gradient-to-br from-gray-950 to-black transition-colors group-hover:border-gray-600 ${
           wide ? "flex flex-col lg:grid lg:grid-cols-2" : "flex flex-col"
         }`}
       >
@@ -513,6 +510,12 @@ function ClientCard({ project, wide, index }: { project: Project; wide?: boolean
               </span>
             )}
             <StatusPill status={project.status} />
+            {project.isPrivate && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-gray-700 bg-gray-900 px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wide text-gray-300">
+                <Lock className="h-2.5 w-2.5" aria-hidden="true" />
+                Private
+              </span>
+            )}
           </div>
 
           <h4 className="mt-3 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
@@ -539,16 +542,35 @@ function ClientCard({ project, wide, index }: { project: Project; wide?: boolean
             </div>
           )}
 
-          <div className="mt-auto flex items-end justify-between gap-3 pt-6">
+          <div className="mt-auto pt-6">
             <StackPills stack={project.stack} max={5} />
-            <span className="inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-white transition-colors group-hover:text-orange-500">
-              Case study
-              <ArrowRight className="h-4 w-4" />
-            </span>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              {/* Stretched link: the whole card opens the project page */}
+              <Link
+                href={`/projects/${project.slug}`}
+                aria-label={`View project: ${project.name}`}
+                className="inline-flex items-center gap-1 text-sm font-semibold text-white transition-colors after:absolute after:inset-0 after:z-[1] after:content-[''] group-hover:text-orange-500"
+              >
+                View project
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              {project.live && (
+                <a
+                  href={project.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Go to the ${project.name} site (opens in a new tab)`}
+                  className="relative z-10 inline-flex items-center gap-1.5 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-black transition-colors hover:bg-gray-200"
+                >
+                  Go to site
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </motion.article>
-    </Link>
+    </div>
   )
 }
 

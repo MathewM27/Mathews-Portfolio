@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Download, Mail } from "lucide-react"
+import { FileText, Mail } from "lucide-react"
 import { CONTACT } from "@/lib/site"
 
 function WhatsAppIcon({ className }: { className?: string }) {
@@ -20,6 +20,11 @@ function LinkedInIcon({ className }: { className?: string }) {
   )
 }
 
+// The CV is sent on request only — it is not hosted on the site
+const cvRequestHref = `mailto:${CONTACT.email}?subject=${encodeURIComponent("CV request")}&body=${encodeURIComponent(
+  "Hi Mathews,\r\n\r\nCould you send me your CV?\r\n\r\nName:\r\nCompany:\r\nWhat it's for:\r\n",
+)}`
+
 const contacts = [
   {
     Icon: WhatsAppIcon,
@@ -34,11 +39,10 @@ const contacts = [
     href: `mailto:${CONTACT.email}`,
   },
   {
-    Icon: Download,
-    title: "Resume",
-    value: "Download my CV (PDF)",
-    href: CONTACT.resume,
-    download: CONTACT.resumeFileName,
+    Icon: FileText,
+    title: "Request my CV",
+    value: "Tell me who you are and I'll send it",
+    href: cvRequestHref,
   },
   {
     Icon: LinkedInIcon,
@@ -92,13 +96,12 @@ export default function Contact() {
             viewport={{ once: true }}
           >
             <div className="space-y-6">
-              {contacts.map(({ Icon, title, value, href, download }, index) => (
+              {contacts.map(({ Icon, title, value, href }, index) => (
                 <motion.a
                   key={title}
                   href={href}
-                  {...(download
-                    ? { download }
-                    : { target: "_blank", rel: "noopener noreferrer" })}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="flex items-center gap-4 p-4 bg-black border border-gray-800 rounded-2xl transition-colors duration-200 group"
                   initial={{ opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}

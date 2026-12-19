@@ -3,7 +3,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
-import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react"
+import { ArrowLeft, ArrowRight, ExternalLink, Lock } from "lucide-react"
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -237,7 +237,7 @@ export default async function ProjectPage({
   const shots = project.architectureImage ? null : showcaseShots(project)
   const home = projectHome(project)
   const primary = project.live
-    ? { href: project.live, label: "Visit live site", Icon: ExternalLink }
+    ? { href: project.live, label: "Go to site", Icon: ExternalLink }
     : project.github
       ? { href: project.github, label: "View on GitHub", Icon: GithubIcon }
       : null
@@ -325,7 +325,7 @@ export default async function ProjectPage({
               ))}
             </div>
 
-            {primary && (
+            {primary && !shots && (
               <div className="mt-6 flex flex-wrap gap-3">
                 <a
                   href={primary.href}
@@ -353,8 +353,26 @@ export default async function ProjectPage({
 
           {/* Visual: device mockup → cover screenshot → architecture diagram → text nodes → nothing */}
           {shots ? (
-            <div className="flex items-center justify-center self-start rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black px-5 py-8 sm:px-8 sm:py-12">
-              <DeviceComposite desktop={shots.desktop} mobile={shots.mobile} name={project.name} />
+            <div className="flex flex-col gap-4 self-start">
+              <div className="flex items-center justify-center rounded-xl border border-gray-800 bg-gradient-to-br from-gray-900 to-black px-5 py-8 sm:px-8 sm:py-12">
+                <DeviceComposite desktop={shots.desktop} mobile={shots.mobile} name={project.name} />
+              </div>
+              {primary ? (
+                <a
+                  href={primary.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-gray-200"
+                >
+                  {primary.label}
+                  <primary.Icon className="h-4 w-4" aria-hidden="true" />
+                </a>
+              ) : project.isPrivate ? (
+                <p className="flex items-center justify-center gap-2 rounded-lg border border-gray-800 bg-gray-950 px-5 py-2.5 text-sm text-gray-300">
+                  <Lock className="h-4 w-4 text-gray-500" aria-hidden="true" />
+                  Private — not open to the public
+                </p>
+              ) : null}
             </div>
           ) : cover ? (
             <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-800 bg-gray-900">

@@ -16,7 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   return new ImageResponse(
     (
       <OgCard
-        eyebrow={project ? `${tierMeta[project.tier].label} · Case study` : "Project"}
+        eyebrow={project ? `${tierMeta[project.tier].label}` : "Project"}
         title={project?.name ?? "Mathews Mwangi"}
         subtitle={project?.tagline ?? "Full-stack software engineer in Dubai, UAE"}
         chips={project?.stack ?? []}

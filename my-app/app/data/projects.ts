@@ -62,6 +62,8 @@ export interface Project {
   status: ProjectStatus
   github?: string
   live?: string
+  /** Not publicly accessible (login-only or not launched): shows a "Private" note instead of a link */
+  isPrivate?: boolean
   images: string[]
   /** Grouped product screenshots rendered on the case-study page */
   gallery?: ProjectGallery[]
@@ -712,7 +714,29 @@ export const projects: Project[] = [
       "Nightly off-site backups with restore checks",
     ],
     status: "live",
-    images: [],
+    isPrivate: true,
+    images: ["/c-rentals/01-landlord-dashboard.jpg"],
+    // Screenshots use seeded demo data — no real tenant or landlord information
+    gallery: [
+      {
+        label: "Landlord dashboard",
+        kind: "desktop",
+        shots: [
+          { src: "/c-rentals/01-landlord-dashboard.jpg", caption: "Rent collected this cycle, arrears and what needs attention", w: 1600, h: 1000, framed: false },
+          { src: "/c-rentals/02-tenants.jpg", caption: "Tenants by unit with rent, balance and move-in dates", w: 1600, h: 1000, framed: false },
+          { src: "/c-rentals/03-water-readings.jpg", caption: "AI meter reading flags mismatches for landlord review", w: 1600, h: 1000, framed: false },
+        ],
+      },
+      {
+        label: "Tenant & caretaker apps",
+        kind: "mobile",
+        shots: [
+          { src: "/c-rentals/m-01-tenant-home.jpg", caption: "Tenant home: balance, bills and pay with M-Pesa", w: 739, h: 1600, framed: false },
+          { src: "/c-rentals/m-02-mpesa-pay.jpg", caption: "M-Pesa STK Push or paybill with per-bill account numbers", w: 739, h: 1600, framed: false },
+          { src: "/c-rentals/m-03-caretaker-readings.jpg", caption: "Caretaker records meter readings with a photo", w: 739, h: 1600, framed: false },
+        ],
+      },
+    ],
   },
   {
     slug: "matloob",
@@ -725,9 +749,9 @@ export const projects: Project[] = [
     period: "Sep 2026 – Present",
     badges: ["Python", "Bots", "Payments"],
     summary:
-      "Telegram bot that watches 60 public property groups in Dubai and alerts paying brokers to rental and buying requests.",
+      "Telegram bot that watches 60 public property groups in Dubai and alerts brokers to rental and buying requests.",
     description: [
-      "A Telegram bot for Dubai real-estate brokers. It watches 60 public property groups and alerts paying subscribers to rental and buying requests, with filters, a Telegram Mini App and support for 4 languages. Live since October 2026.",
+      "A Telegram bot for Dubai real-estate brokers. It watches 60 public property groups and alerts subscribers to rental and buying requests, with filters, a Telegram Mini App and support for 4 languages. Currently in pre-launch.",
       "Built as a 4-service async Python system on Postgres 16 with a SKIP LOCKED job queue. A rule-based filter reaches 95% recall on 200 labelled messages, with an optional Claude Haiku review step behind daily spend caps.",
       "Stripe subscriptions use signed webhooks and event de-duplication; Mini App login is HMAC-verified and rate limited. CI auto-deploys to a Docker Compose VPS, with a watchdog that alerts admins and nightly backups with restore tests.",
     ],
@@ -745,8 +769,32 @@ export const projects: Project[] = [
       "HMAC-verified Telegram Mini App login",
       "CI/CD with watchdog alerts and backups",
     ],
-    status: "live",
-    images: [],
+    status: "in-development",
+    isPrivate: true,
+    images: ["/matloob/01-mini-app-overview.jpg"],
+    showcaseMobile: "/matloob/m-02-locations.jpg",
+    gallery: [
+      {
+        label: "Mini App overview",
+        kind: "desktop",
+        shots: [
+          { src: "/matloob/01-mini-app-overview.jpg", caption: "Alert settings, lead filters and subscription", w: 1600, h: 1000, framed: false },
+        ],
+      },
+      {
+        label: "Telegram Mini App & bot",
+        kind: "mobile",
+        shots: [
+          { src: "/matloob/m-01-settings.jpg", caption: "Alert status, deal type and areas in one screen", w: 739, h: 1600, framed: false },
+          { src: "/matloob/m-02-locations.jpg", caption: "Search and pick areas across Dubai", w: 739, h: 1600, framed: false },
+          { src: "/matloob/m-03-lead-filters.jpg", caption: "Filter leads by size, budget and type", w: 739, h: 1600, framed: false },
+          { src: "/matloob/m-04-plans.jpg", caption: "Monthly or yearly plan, by card or bank transfer", w: 739, h: 1600, framed: false },
+          { src: "/matloob/m-05-transactions.jpg", caption: "Payment history with approval status", w: 739, h: 1600, framed: false },
+          { src: "/matloob/m-06-bot-profile.jpg", caption: "The bot on Telegram", w: 736, h: 1600, framed: false },
+          { src: "/matloob/m-07-lead-alerts.jpg", caption: "Lead alerts with one-tap message and group links", w: 736, h: 1600, framed: false },
+        ],
+      },
+    ],
   },
   {
     slug: "aqms",
@@ -780,6 +828,7 @@ export const projects: Project[] = [
       "CI/CD to a Docker VPS",
     ],
     status: "live",
+    isPrivate: true,
     images: ["/aqms/01-dashboard.png"],
     // Screenshots use seeded demo data — no real client or customer information
     gallery: [
@@ -836,7 +885,36 @@ export const projects: Project[] = [
       "Playwright end-to-end tests in CI",
     ],
     status: "in-development",
-    images: [],
+    live: "https://gelato-platform.vercel.app/",
+    images: ["/gelato-platform/01-storefront-home.png"],
+    // Screenshots use seeded demo data — no real client or customer information
+    gallery: [
+      {
+        label: "Customer storefront",
+        kind: "desktop",
+        shots: [
+          { src: "/gelato-platform/01-storefront-home.png", caption: "Storefront homepage with ordering calls-to-action", w: 2880, h: 1800, framed: false },
+          { src: "/gelato-platform/02-cake-preorder.png", caption: "Build and pre-order a gelato cake", w: 2880, h: 1800, framed: false },
+        ],
+      },
+      {
+        label: "Back office",
+        kind: "desktop",
+        shots: [
+          { src: "/gelato-platform/03-counter-queue.png", caption: "Counter queue of orders ready to collect", w: 2880, h: 1800, framed: false },
+          { src: "/gelato-platform/04-sales-report.png", caption: "Online sales report with daily revenue", w: 2880, h: 1800, framed: false },
+        ],
+      },
+      {
+        label: "Customer app",
+        kind: "mobile",
+        shots: [
+          { src: "/gelato-platform/m-01-menu.png", caption: "Browse the menu on mobile", w: 1170, h: 2532, framed: false },
+          { src: "/gelato-platform/m-02-checkout.png", caption: "Choose pickup and review order", w: 1170, h: 2532, framed: false },
+          { src: "/gelato-platform/m-03-order-status.png", caption: "Live order status and pickup details", w: 1170, h: 2532, framed: false },
+        ],
+      },
+    ],
   },
   {
     slug: "lifestyle-aviation",
@@ -862,8 +940,36 @@ export const projects: Project[] = [
       { value: "18", label: "Staff dashboard screens" },
     ],
     status: "live",
-    live: "https://lifestyleaviationjet.com/",
-    images: ["/aviation.png"],
+    live: "https://www.lifestyleaviationjet.com/",
+    images: ["/lifestyle-aviation/01-home.png"],
+    // Screenshots use seeded demo data — no real client or customer information
+    gallery: [
+      {
+        label: "Public website",
+        kind: "desktop",
+        shots: [
+          { src: "/lifestyle-aviation/01-home.png", caption: "Homepage with charter trip search", w: 2880, h: 1800, framed: false },
+          { src: "/lifestyle-aviation/02-quote-form.png", caption: "Quote request with live aircraft preview", w: 2880, h: 1800, framed: false },
+        ],
+      },
+      {
+        label: "Staff dashboard",
+        kind: "desktop",
+        shots: [
+          { src: "/lifestyle-aviation/03-staff-dashboard.png", caption: "Lead volumes and quote pipeline overview", w: 2880, h: 1800, framed: false },
+          { src: "/lifestyle-aviation/04-quote-requests.png", caption: "Searchable list of charter quote requests", w: 2880, h: 1800, framed: false },
+        ],
+      },
+      {
+        label: "Mobile website",
+        kind: "mobile",
+        shots: [
+          { src: "/lifestyle-aviation/m-01-quote-form.png", caption: "Step one of the quote form", w: 1170, h: 2532, framed: false },
+          { src: "/lifestyle-aviation/m-02-fleet.png", caption: "Browse the fleet by aircraft type", w: 1170, h: 2532, framed: false },
+          { src: "/lifestyle-aviation/m-03-aircraft.png", caption: "Aircraft photos and key specifications", w: 1170, h: 2532, framed: false },
+        ],
+      },
+    ],
   },
   {
     slug: "lakazhub",

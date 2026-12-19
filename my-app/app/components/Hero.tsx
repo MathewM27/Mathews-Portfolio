@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Code2,
   CreditCard,
-  Download,
   LayoutDashboard,
   MapPin,
   MessageCircle,
@@ -139,7 +138,7 @@ function ProjectCarouselCard() {
           href={`/projects/${currentProject.slug}`}
           className="inline-flex items-center justify-center gap-1 text-white hover:text-orange-600 font-semibold text-xs sm:text-sm mt-2 transition-colors"
         >
-          View case study
+          View project
           <ArrowRight className="w-3 h-3 sm:w-4 sm:h-4" />
         </Link>
       </div>
@@ -242,14 +241,6 @@ export default function Hero() {
                 >
                   Book a service
                 </motion.button>
-                <a
-                  href={CONTACT.resume}
-                  download={CONTACT.resumeFileName}
-                  className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-700 px-5 py-2 text-sm font-semibold text-white transition-colors hover:border-gray-500 hover:bg-gray-900 sm:text-base"
-                >
-                  <Download className="h-4 w-4" />
-                  Download CV
-                </a>
               </div>
             </motion.div>
 
