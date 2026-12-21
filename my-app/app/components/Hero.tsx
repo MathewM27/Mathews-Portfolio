@@ -264,7 +264,7 @@ export default function Hero() {
                   {
                     icon: <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />,
                     title: "AI Integration",
-                    stack: "Claude · LLMs · Vision",
+                    stack: "n8n · Zoho Agent · Claude · OpenAI",
                   },
                   {
                     icon: <Code2 className="w-4 h-4 sm:w-5 sm:h-5" strokeWidth={1.5} />,
